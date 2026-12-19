@@ -1,0 +1,70 @@
+
+name: enterprise-agentic-ai
+
+services:
+
+  backend:
+    image: enterprise-agentic-ai:local
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: enterprise-ai-backend
+
+    env_file:
+      - .env
+
+    environment:
+      PYTHONUNBUFFERED: "1"
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    volumes:
+      - enterprise_data:/app/data
+      - model_cache:/app/model-cache
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+    restart: unless-stopped
+
+  frontend:
+    image: enterprise-agentic-ai:local
+
+    container_name: enterprise-ai-frontend
+
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+
+    environment:
+      API_URL: http://backend:8000
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+volumes:
+  enterprise_data:
+  model_cache:

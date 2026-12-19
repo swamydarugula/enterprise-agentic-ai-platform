@@ -1,0 +1,87 @@
+name: Enterprise Agentic AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  enterprise-validation:
+    name: Enterprise Platform Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Verify Docker environment
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Create synthetic CI environment
+        run: |
+          printf 'OPENAI_API_KEY=ci-placeholder\n' > .env
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+
+      - name: Build enterprise application image
+        run: docker compose build backend
+
+      - name: Verify Python dependencies
+        run: |
+          docker run --rm \
+            --network none \
+            enterprise-agentic-ai:local \
+            python -m pip check
+
+      - name: Run enterprise regression tests
+        run: |
+          docker run --rm \
+            --network none \
+            -e OPENAI_API_KEY=ci-placeholder \
+            -v "$PWD/tests:/app/tests:ro" \
+            enterprise-agentic-ai:local \
+            sh -c "python src/enterprise_database.py && python -m pytest tests -q"
+
+      - name: Start containerized application
+        run: |
+          docker compose up -d \
+            --no-build \
+            --wait \
+            --wait-timeout 240
+
+      - name: Verify FastAPI backend health
+        run: |
+          curl --fail --silent --show-error \
+            --retry 5 \
+            --retry-connrefused \
+            http://127.0.0.1:8000/health
+
+      - name: Verify Streamlit frontend health
+        run: |
+          curl --fail --silent --show-error \
+            --retry 10 \
+            --retry-connrefused \
+            http://127.0.0.1:8501/_stcore/health
+
+      - name: Verify container status
+        if: always()
+        run: docker compose ps -a
+
+      - name: Clean up CI containers
+        if: always()
+        run: docker compose down --remove-orphans
+
+      - name: Remove synthetic environment file
+        if: always()
+        run: rm -f .env

@@ -221,3 +221,52 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Enterprise Agentic AI Platform
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+# Enterprise AI - Additional Security Protection
+
+# Credentials and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.streamlit/secrets.toml
+
+# Persistent databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Runtime data (retain the synthetic sample invoice)
+/data/*
+!/data/sample_invoice.pdf
+
+# Generated execution reports
+/docs/*results*.json
+/docs/*report*.json
+
+# AI model caches
+model-cache/
+model_cache/
+.cache/
+chroma_db/
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+*.log
+# Local IDE configuration
+.vscode/
+.idea/

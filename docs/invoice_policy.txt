@@ -1,0 +1,31 @@
+ENTERPRISE INVOICE PROCESSING POLICY
+
+Policy ID: FIN-001
+Version: 1.0
+
+1. Invoice Requirements
+Every invoice must contain an invoice number,
+vendor name, invoice date, due date, and currency.
+
+2. Financial Validation
+The subtotal plus tax must equal the total amount.
+
+3. Approval Thresholds
+Invoices up to $1,000 qualify for automated approval
+if all other policy requirements are satisfied.
+Invoices above $1,000 require manager approval.
+Invoices above $10,000 require finance director approval.
+
+4. Supported Currencies
+USD, EUR, and GBP are accepted.
+
+5. Payment Terms
+Standard payment terms are 30 calendar days.
+
+6. Exception Handling
+Invoices with incorrect amounts, missing information,
+or unsupported currencies require human review.
+
+7. Duplicate Prevention
+Duplicate invoice numbers must be investigated
+before payment authorization.
