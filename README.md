@@ -1,5 +1,3 @@
-# enterprise-agentic-ai-platform
-“Enterprise AI operations platform powered by LangGraph, multi-agent orchestration, Agentic RAG, MCP, and LLMOps.”
 
 # Enterprise Agentic AI Platform
 
@@ -38,6 +36,9 @@ This platform addresses these challenges through:
 
 ## System Architecture
 
+The following diagram provides a high-level conceptual view of the
+platform's major components and workflow relationships.
+
 ```mermaid
 flowchart TD
     U[User] --> UI[Streamlit Dashboard]
@@ -60,7 +61,7 @@ flowchart TD
     SUP --> CP[(Persistent Checkpoints)]
     API --> OBS[LLMOps Telemetry]
     OBS --> TEL[(Telemetry Database)]
-    TEL --> UI
+    TEL -. Monitoring data via API .-> UI
 ```
 
 ## Core Capabilities
@@ -85,6 +86,62 @@ flowchart TD
 | Continuous integration | GitHub Actions |
 | Automated testing | Pytest |
 
+## Application Demonstration
+
+The following screenshots demonstrate the platform's local,
+containerized application environment.
+
+### 1. Enterprise Platform Overview
+
+A centralized interface for accessing enterprise AI capabilities,
+financial workflows, human review, operational monitoring and security.
+
+![Enterprise Platform Overview](docs/screenshots/01-platform-overview.jpg)
+
+### 2. Agentic AI Assistant
+
+Natural language interaction through intelligent specialist routing,
+policy-grounded recommendations and enterprise MCP tool integration.
+
+![Agentic AI Assistant](docs/screenshots/02-ai-assistant.jpg)
+
+### 3. Intelligent Invoice Processing
+
+Invoice document extraction, structured validation,
+policy evaluation and financial governance.
+
+![Invoice Processing](docs/screenshots/03-invoice-processing.jpg)
+
+### 4. Human-in-the-Loop Governance
+
+Human review and approval boundaries for controlled financial
+decision-making and exception handling.
+
+![Human Review](docs/screenshots/04-human-review.jpg)
+
+### 5. LLMOps and Cost Monitoring
+
+Operational telemetry, execution latency, token consumption,
+estimated API costs and persistent workflow execution history.
+
+![LLMOps Monitoring](docs/screenshots/05-llmops-monitoring.jpg)
+
+### 6. Enterprise Security and Governance
+
+Authenticated identities, role-based access controls,
+security policies and financial safeguards.
+
+![Security and Governance](docs/screenshots/06-security-governance.jpg)
+
+### 7. Automated CI Validation
+
+Successful GitHub Actions validation demonstrating 356 passing
+automated regression tests in a Linux Docker environment.
+
+![GitHub Actions CI Validation](docs/screenshots/07-ci-validation.jpg)
+
+[View GitHub Actions Workflow](https://github.com/swamydarugula/enterprise-agentic-ai-platform/actions)
+
 ## Engineering Validation
 
 ### Cross-Platform Regression Testing
@@ -95,6 +152,9 @@ flowchart TD
 | Tests failed | 0 | 0 |
 | Pass rate | 100% | 100% |
 | Execution time | 124.35s | 24.49s |
+
+These results represent verified test runs in the respective
+local Windows and GitHub-hosted Linux environments.
 
 ### GitHub Actions
 
@@ -110,7 +170,9 @@ The validated CI pipeline includes:
 8. Application health checks
 9. Container cleanup
 
-Successful CI execution: 3 minutes 47 seconds.
+Recorded successful CI execution: **3 minutes 47 seconds**.
+
+[View Successful CI Validation](https://github.com/swamydarugula/enterprise-agentic-ai-platform/actions/runs/50536178734)
 
 ## LLMOps Monitoring
 
@@ -136,10 +198,14 @@ The monitoring dashboard records:
 | MCP tool calls | 4 |
 | Total reported tokens | 4,146 |
 | Combined estimated cost | $0.001906 |
+| Average estimated workflow cost | $0.000953 |
 | Cost tracking coverage | 100% |
 
-These metrics represent two demonstration executions, not a production
-performance benchmark or official API billing statement.
+These historical metrics represent two demonstration executions,
+not a production performance benchmark or official API billing statement.
+
+Reported token usage may not include every model invocation.
+Cost tracking coverage applies to the observed requests.
 
 ## Security and Financial Governance
 
@@ -154,10 +220,13 @@ The platform implements:
 - Human approval boundaries
 - Duplicate invoice and operation protection
 
-Payment execution is deliberately disabled.
+**Payment execution is deliberately disabled.**
 
 Security evaluations use synthetic test scenarios and do not constitute
 a comprehensive independent penetration test or compliance certification.
+
+The application is intended for local engineering demonstrations
+and requires additional security hardening before production exposure.
 
 ## Getting Started
 
@@ -169,6 +238,8 @@ a comprehensive independent penetration test or compliance certification.
 - OpenAI API key for live AI demonstrations
 
 ### Clone the Repository
+
+Repository access is required while the project remains private.
 
 ```bash
 git clone https://github.com/swamydarugula/enterprise-agentic-ai-platform.git
@@ -198,12 +269,21 @@ docker compose exec backend python src/enterprise_database.py
 
 ### Access the Application
 
-- Streamlit dashboard: http://localhost:8501
-- FastAPI documentation: http://localhost:8000/docs
-- Backend health: http://localhost:8000/health
+| Service | URL |
+|---|---|
+| Streamlit dashboard | http://localhost:8501 |
+| FastAPI documentation | http://localhost:8000/docs |
+| Backend health | http://localhost:8000/health |
 
-Retrieve the temporary demonstration credentials from the backend
-startup logs. These credentials are intended for local demonstrations.
+Retrieve temporary demonstration credentials from the backend
+startup logs:
+
+```bash
+docker compose logs --tail=100 backend
+```
+
+These credentials are intended for local demonstrations.
+Do not publish or share them.
 
 ### Stop the Application
 
@@ -217,24 +297,42 @@ Persistent Docker volumes retain operational data across restarts.
 
 ```text
 enterprise-agentic-ai-platform/
-├── .github/workflows/
-│   └── ci.yml
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .streamlit/
+│   └── config.toml
 ├── src/
+│   ├── api_server.py
 │   ├── api_observed.py
 │   ├── enterprise_mcp_supervisor.py
 │   ├── mcp_agent.py
+│   ├── mcp_client.py
 │   ├── mcp_server.py
 │   ├── rag_engine.py
+│   ├── hybrid_retriever.py
 │   ├── resilient_supervisor.py
 │   ├── human_review_workflow.py
 │   ├── secure_enterprise_supervisor_v22.py
 │   ├── llmops_monitor.py
+│   ├── token_cost_calculator.py
 │   └── streamlit_app.py
 ├── tests/
 ├── data/
 │   └── sample_invoice.pdf
 ├── docs/
-│   └── invoice_policy.txt
+│   ├── invoice_policy.txt
+│   └── screenshots/
+│       ├── 01-platform-overview.jpg
+│       ├── 02-ai-assistant.jpg
+│       ├── 03-invoice-processing.jpg
+│       ├── 04-human-review.jpg
+│       ├── 05-llmops-monitoring.jpg
+│       ├── 06-security-governance.jpg
+│       └── 07-ci-validation.jpg
+├── .dockerignore
+├── .gitattributes
+├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
 ├── requirements-docker.txt
@@ -251,11 +349,13 @@ Future improvements include:
 - Enterprise SSO and external identity management
 - PostgreSQL-backed persistence
 - Multi-tenant isolation
-- Distributed observability
+- Distributed observability and tracing
 - Expanded adversarial security evaluation
 - Comprehensive model-level usage accounting
 - Cloud deployment and infrastructure as code
+- Kubernetes-based orchestration
 - Load testing and scalability benchmarking
+- Business workflow evaluation with real-world pilot users
 
 ## Author
 
@@ -265,6 +365,5 @@ AI/ML Engineer | Generative AI | Agentic AI | LLMOps
 
 DBA specialization in Artificial Intelligence
 
-LinkedIn: https://www.linkedin.com/in/swamyd0723/
-
-GitHub: https://github.com/swamydarugula
+- LinkedIn: https://www.linkedin.com/in/swamyd0723/
+- GitHub: https://github.com/swamydarugula
