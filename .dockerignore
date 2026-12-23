@@ -19,3 +19,31 @@ venv/
 model-cache/
 data/*
 !data/sample_invoice.pdf
+
+# Additional security protection
+**/.env
+**/.env.*
+**/.streamlit/secrets.toml
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/credentials.json
+**/secrets.json
+
+# Database temporary files
+**/*.sqlite-*
+**/*.sqlite3-*
+
+# Generated security reports
+docs/security_final_evaluation.json
+docs/*results*.json
+docs/*report*.json
+
+# Local caches and temporary files
+model_cache/
+chroma_db/
+.cache/
+**/*.backup
+**/*.tmp
+.idea/

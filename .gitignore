@@ -270,3 +270,5 @@ chroma_db/
 # Local IDE configuration
 .vscode/
 .idea/
+# Local security evaluation output
+/docs/security_final_evaluation.json
