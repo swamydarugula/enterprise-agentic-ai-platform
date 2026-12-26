@@ -596,12 +596,12 @@ if page == "Overview":
     c1, c2, c3, c4 = st.columns(4)
 
     c1.metric(
-        "Verified Regression Tests",
-        "331 / 331"
+        "Total Verified Regression Tests",
+        "356 / 356"
     )
 
     c2.metric(
-        "MCP Transport Tests",
+        "MCP Transport Tests (Subset)",
         "20 / 20"
     )
 
